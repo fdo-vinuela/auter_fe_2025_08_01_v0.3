@@ -38,6 +38,11 @@ class UserResource extends Resource
                     ->password()
                     ->required()
                     ->hiddenOn('edit'),
+                Forms\Components\Select::make('roles')
+                    ->relationship('roles', 'name')
+                    ->multiple()
+                    ->preload()
+                    ->searchable(),
             ]);
     }
 
@@ -53,6 +58,11 @@ class UserResource extends Resource
                     ->label('Email')
                     ->searchable()
                     ->sortable(),
+                Tables\Columns\TextColumn::make('roles.name')
+                    ->label('Roles')
+                    ->searchable()
+                    ->sortable()
+                    ->badge(fn ($record) => $record->roles->pluck('name')->implode(', '), 'primary'),
                 //
             ])
             ->filters([
